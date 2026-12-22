@@ -22,6 +22,19 @@ for (const { label, href } of navLinks) {
   });
 }
 
+test("still shows the page when 3D graphics are unavailable", async ({ page }) => {
+  await page.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, type: string, ...rest: unknown[]) {
+      return type.startsWith("webgl") ? null : Reflect.apply(original, this, [type, ...rest]);
+    } as typeof original;
+  });
+  await page.goto("/");
+  await page.waitForTimeout(2500);
+  await expect(page.getByRole("button", { name: "Menu" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Hall of Work" })).toBeVisible();
+});
+
 test("every card has its picture or video", async ({ request }) => {
   for (const card of message.cards) {
     const file = card.video ?? card.image;
