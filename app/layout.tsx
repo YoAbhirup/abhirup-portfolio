@@ -21,7 +21,7 @@ const anton = Anton({
 
 export const metadata: Metadata = {
   title: `${site.name} — ${site.role}`,
-  description: `Portfolio of ${site.name}, ${site.role.toLowerCase()}. Always shipping.`,
+  description: `Portfolio of ${site.name}, ${site.role}. Building web, desktop and machine learning projects.`,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

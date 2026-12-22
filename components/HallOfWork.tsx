@@ -28,14 +28,11 @@ export function HallOfWork() {
 
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
         {work.projects.map((p, i) => (
-          <li key={i}>
-            <a
-              href="#work"
+          <li key={p.title}>
+            <article
               onMouseEnter={() => setHovered(i)}
               onMouseLeave={() => setHovered(null)}
-              onFocus={() => setHovered(i)}
-              onBlur={() => setHovered(null)}
-              className="group block focus-visible:outline-none"
+              className="group"
             >
               <div
                 className={`relative aspect-square overflow-hidden rounded-2xl border bg-white/[0.02] transition-colors ${
@@ -44,13 +41,19 @@ export function HallOfWork() {
               >
                 <WorkView index={i} hovered={hovered === i} className="absolute inset-0" />
               </div>
-              <p className="mt-3 flex justify-between text-xs uppercase tracking-[0.16em] text-muted transition-colors group-hover:text-foreground">
-                <span>
-                  {p.title} {String(i + 1).padStart(2, "0")}
+              <div className="mt-3 flex items-baseline justify-between gap-2">
+                <h3 className="text-sm font-semibold uppercase tracking-wide transition-colors group-hover:text-accent md:text-base">
+                  {p.title}
+                </h3>
+                <span className="shrink-0 text-xs uppercase tracking-[0.16em] text-muted">
+                  {String(i + 1).padStart(2, "0")}
                 </span>
-                <span>{p.year}</span>
+              </div>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{p.description}</p>
+              <p className="mt-3 text-[10px] uppercase leading-relaxed tracking-[0.12em] text-foreground/70">
+                {p.stack.join(" · ")}
               </p>
-            </a>
+            </article>
           </li>
         ))}
       </ul>

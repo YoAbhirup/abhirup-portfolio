@@ -3,6 +3,7 @@ import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { Message } from "@/components/Message";
 import { HallOfWork } from "@/components/HallOfWork";
+import { ResumeDetails } from "@/components/ResumeDetails";
 import { Footer } from "@/components/Footer";
 import { Scene } from "@/components/three";
 
@@ -14,6 +15,7 @@ export default function Home() {
         <Hero />
         <Message />
         <HallOfWork />
+        <ResumeDetails />
       </main>
       <Footer />
       <Scene />
