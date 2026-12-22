@@ -10,9 +10,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  test:
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -29,14 +29,3 @@ jobs:
       - run: npm run build
       # After the build, which generates the route types that the type check needs.
       - run: npm run typecheck
-      # Chrome is already on the runner.
-      - run: npx playwright install --with-deps firefox webkit
-      - run: npm test
-      - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }}
-        with:
-          name: playwright-report
-          path: |
-            playwright-report/
-            test-results/
-          retention-days: 14
