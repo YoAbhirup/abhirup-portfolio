@@ -20,6 +20,18 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Tests
+
+The tests open the production build in Chrome, Firefox, Safari's engine (WebKit) and at iPhone size:
+
+```bash
+npx playwright install firefox webkit   # first time only
+npm run build
+npm test
+```
+
+GitHub Actions runs lint, the build, the type check and these tests on every push. See `.github/workflows/ci.yml`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
