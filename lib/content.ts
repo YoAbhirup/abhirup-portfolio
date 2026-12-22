@@ -7,8 +7,8 @@ export const site = {
   email: "abhirupdas9804@gmail.com",
   currentProject: { label: "Selected work", href: "#work" },
   socials: {
-    github: "https://github.com/",
-    linkedin: "https://www.linkedin.com/",
+    github: "https://github.com/YoAbhirup",
+    linkedin: "https://www.linkedin.com/in/abhirup-das-740651275/",
   },
 };
 
