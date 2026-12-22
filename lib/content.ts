@@ -41,7 +41,7 @@ export const message = {
     { caption: "Machine learning", marker: "03", tone: "from-[#5c6b73] to-[#14181b]", video: "/videos/machine-learning.mp4" },
     { caption: "3D interfaces", marker: "04", tone: "from-[#7a2e1f] to-[#120806]", video: "/videos/3d-shelf.mp4" },
     { caption: "Cloud & DevOps", marker: "05", tone: "from-[#1f4a5c] to-[#0a1418]", video: "/videos/cloud-deploy.mp4" },
-    { caption: "Testing & CI", marker: "06", tone: "from-[#c2452b] to-[#2a0d06]", image: "/about/testing-ci.jpg" },
+    { caption: "Testing & CI", marker: "06", tone: "from-[#c2452b] to-[#2a0d06]", video: "/videos/testing-ci.mp4" },
     { caption: "CLI tools", marker: "07", tone: "from-[#4a2a5c] to-[#120a18]", image: "/about/cli-tools.jpg" },
   ],
 };
