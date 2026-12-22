@@ -12,7 +12,7 @@ export default defineConfig({
   retries: CI ? 1 : 0,
   // The page renders WebGL, which is slow without a GPU, so CI runs one test at a time.
   workers: CI ? 1 : 2,
-  reporter: CI ? [["list"], ["html", { open: "never" }], ["json", { outputFile: "test-results/results.json" }]] : "list",
+  reporter: CI ? [["list"], ["github"], ["html", { open: "never" }], ["json", { outputFile: "test-results/results.json" }]] : "list",
   use: { baseURL: `http://localhost:${PORT}`, trace: "on-first-retry" },
   webServer: {
     command: `npm run start -- --port ${PORT}`,
