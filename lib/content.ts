@@ -28,13 +28,14 @@ export const navLinks = [
   { label: "About", href: "#about" },
 ] as const;
 
+type Card = { caption: string; marker: string; tone: string; image?: string; video?: string };
+
 export const message = {
   eyebrow: "About",
   // Words wrapped in *asterisks* render in the accent colour.
   statement: "I build across *web interfaces*, *desktop tools* and machine learning — from production apps to core algorithms.",
   closing: "From production interfaces to algorithms built from scratch.",
-  // Stock photos from Unsplash (free under the Unsplash License), cropped to 3:2 in public/about/ — replace with your own artwork.
-  // Set `video` instead of `image` to loop a clip in the card: an .mp4/.webm, or a self-animating .svg (public/videos/).
+  // Each card shows a looping `video` (an .mp4/.webm, or a self-animating .svg, in public/videos/) or a still `image`.
   cards: [
     { caption: "Frontend", marker: "01", tone: "from-[#ff5a3c] to-[#3a1208]", video: "/videos/frontend-noor.mp4" },
     { caption: "Backend", marker: "02", tone: "from-[#2b3a55] to-[#0d121c]", video: "/videos/backend-live.mp4" },
@@ -42,33 +43,35 @@ export const message = {
     { caption: "3D interfaces", marker: "04", tone: "from-[#7a2e1f] to-[#120806]", video: "/videos/3d-shelf.mp4" },
     { caption: "Cloud & DevOps", marker: "05", tone: "from-[#1f4a5c] to-[#0a1418]", video: "/videos/cloud-deploy.mp4" },
     { caption: "Testing & CI", marker: "06", tone: "from-[#c2452b] to-[#2a0d06]", video: "/videos/testing-ci.mp4" },
-    { caption: "CLI tools", marker: "07", tone: "from-[#4a2a5c] to-[#120a18]", image: "/about/cli-tools.jpg" },
-  ],
+    { caption: "CLI tools", marker: "07", tone: "from-[#4a2a5c] to-[#120a18]", video: "/videos/cli-vid2ascii.mp4" },
+  ] as Card[],
 };
 
 export const work = {
   intro: [
-    "Three projects spanning desktop AI,",
-    "from-scratch machine learning and",
-    "terminal video tooling.",
+    "Three projects you can play with:",
+    "self-taught racing cars, safe deployments",
+    "and a desktop AI assistant.",
   ],
-  projects: [
-    {
-      title: "Supercursor",
-      description: "A screen-aware desktop AI assistant with voice input, spoken replies, long-term memory and user-approved actions across files, browsers and desktop apps.",
-      stack: ["Python", "Ollama", "Whisper", "Playwright"],
-    },
-    {
-      title: "mlcpp",
-      description: "A from-scratch C++ machine learning library, trained and tested on MNIST, with results checked against NumPy and scikit-learn.",
-      stack: ["C++17", "CMake", "Catch2"],
-    },
-    {
-      title: "vid2ascii",
-      description: "A Go command-line video player that extracts frames with ffmpeg, converts them to ASCII art and plays them in the terminal.",
-      stack: ["Go", "ffmpeg"],
-    },
-  ],
+  // The playable exhibit. The game itself is a separate project; its built script lives in public/outlap/.
+  outlap: {
+    invitation: "Race it",
+    title: "Outlap",
+    description: "Draw a race track and watch 100 cars that know nothing learn to drive it. Then race the best one. Beat it and you get to see inside its brain.",
+    stack: ["TypeScript", "Neuroevolution", "Canvas", "No libraries"],
+  },
+  rollout: {
+    invitation: "Break it",
+    title: "rolling-deploy",
+    description: "My deployment script updates 12 running servers without dropping a request. Try to get a bug past it. This is a simulation that follows the script's rules, slowed down so you can see each step.",
+    stack: ["Node.js", "Load balancing", "Health checks", "Automatic rollback"],
+  },
+  supercursor: {
+    invitation: "Let it drive",
+    title: "Supercursor",
+    description: "My desktop AI assistant can see your screen, point at things with its own cursor and use your apps. Here it can drive this page. No AI model runs in this demo, only simple commands, but it finds things by name and asks permission the way the real one does.",
+    stack: ["Python", "Ollama", "Whisper", "Playwright"],
+  },
 };
 
 export const resume = {
@@ -83,38 +86,6 @@ export const resume = {
       "Set up CI/CD with GitHub Actions deploying to Azure App Service, and added Vitest and Playwright tests, Dependabot and SonarQube checks.",
     ],
   },
-  education: [
-    {
-      qualification: "B.Tech, Electronics and Communication",
-      institution: "Vellore Institute of Technology, Vellore",
-      dates: "September 2022 – August 2026",
-      result: "CGPA 9.07",
-    },
-    {
-      qualification: "HSC, Class XII",
-      institution: "Delhi Public School, Harni (CBSE)",
-      dates: "March 2022",
-      result: "90.8%",
-    },
-    {
-      qualification: "SSC, Class X",
-      institution: "Delhi Public School, Harni (CBSE)",
-      dates: "March 2020",
-      result: "95.2%",
-    },
-  ],
-  courses: [
-    {
-      name: "Machine Learning Specialization",
-      provider: "DeepLearning.AI & Stanford (Coursera)",
-      topics: "Supervised learning, regression, classification, neural networks and decision trees.",
-    },
-    {
-      name: "Generative AI & RAG Applications",
-      provider: "IBM (Coursera)",
-      topics: "Building GenAI apps with LLMs, LangChain and Retrieval-Augmented Generation pipelines.",
-    },
-  ],
 };
 
 export const skillGroups = [

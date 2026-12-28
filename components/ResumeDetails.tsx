@@ -5,7 +5,7 @@ export function ResumeDetails() {
     <section id="resume" className="scroll-mt-24 border-y border-line px-5 py-24 md:px-10 lg:py-32">
       <div className="mx-auto max-w-7xl">
         <header>
-          <p className="text-xs uppercase tracking-[0.2em] text-accent">Career & study</p>
+          <p className="text-xs uppercase tracking-[0.2em] text-accent">Career</p>
           <h2 className="mt-3 font-display text-5xl uppercase leading-none md:text-7xl">Background</h2>
         </header>
 
@@ -28,43 +28,6 @@ export function ResumeDetails() {
                 ))}
               </ul>
             </article>
-          </section>
-
-          <section aria-labelledby="education-heading" className="grid gap-6 md:grid-cols-[1fr_2fr] md:gap-10">
-            <h3 id="education-heading" className="font-display text-3xl uppercase text-muted md:text-4xl">
-              Education
-            </h3>
-            <div>
-              {resume.education.map((item) => (
-                <article key={item.qualification} className="grid gap-2 border-t border-line py-5 sm:grid-cols-[1fr_auto] sm:gap-6">
-                  <div>
-                    <h4 className="font-semibold">{item.qualification}</h4>
-                    <p className="mt-1 text-sm text-muted">{item.institution}</p>
-                  </div>
-                  <div className="flex gap-4 text-sm sm:flex-col sm:items-end sm:gap-1">
-                    <span className="text-muted">{item.dates}</span>
-                    <span className="text-accent">{item.result}</span>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </section>
-
-          <section aria-labelledby="courses-heading" className="grid gap-6 md:grid-cols-[1fr_2fr] md:gap-10">
-            <h3 id="courses-heading" className="font-display text-3xl uppercase text-muted md:text-4xl">
-              Courses
-            </h3>
-            <div>
-              {resume.courses.map((course) => (
-                <article key={course.name} className="border-t border-line py-5">
-                  <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                    <h4 className="font-semibold">{course.name}</h4>
-                    <p className="text-sm text-accent">{course.provider}</p>
-                  </div>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{course.topics}</p>
-                </article>
-              ))}
-            </div>
           </section>
 
           <section aria-labelledby="skills-heading" className="grid gap-6 md:grid-cols-[1fr_2fr] md:gap-10">
