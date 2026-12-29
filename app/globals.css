@@ -39,6 +39,12 @@ body {
   color: var(--background);
 }
 
+/* Set while the particle cursor stands in for the real one. */
+.particle-cursor,
+.particle-cursor * {
+  cursor: none !important;
+}
+
 @keyframes nudge {
   0%,
   100% {

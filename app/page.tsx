@@ -6,6 +6,7 @@ import { HallOfWork } from "@/components/HallOfWork";
 import { ResumeDetails } from "@/components/ResumeDetails";
 import { Footer } from "@/components/Footer";
 import { Scene } from "@/components/three";
+import { ParticleCursor } from "@/components/cursor/ParticleCursor";
 
 export default function Home() {
   return (
@@ -19,6 +20,7 @@ export default function Home() {
       </main>
       <Footer />
       <Scene />
+      <ParticleCursor />
     </SmoothScroll>
   );
 }
