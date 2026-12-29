@@ -19,7 +19,7 @@ export function ExhibitHeader({
         <p className="text-xs uppercase tracking-[0.16em] text-muted">
           {number} / {title}
         </p>
-        <h3 id={id} className="mt-3 font-display text-6xl uppercase leading-[0.9] md:text-8xl">
+        <h3 id={id} className="mt-3 scroll-mt-32 font-display text-6xl uppercase leading-[0.9] md:text-8xl">
           {invitation}
         </h3>
       </div>

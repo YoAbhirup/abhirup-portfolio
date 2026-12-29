@@ -1,49 +1,35 @@
-import { resume, skillGroups } from "@/lib/content";
+import { resume } from "@/lib/content";
+import { LocalTime } from "./LocalTime";
+import { Skills } from "./Skills";
 
 export function ResumeDetails() {
+  const { company, role, location, timeZone } = resume.experience;
   return (
-    <section id="resume" className="scroll-mt-24 border-y border-line px-5 py-24 md:px-10 lg:py-32">
-      <div className="mx-auto max-w-7xl">
-        <header>
-          <p className="text-xs uppercase tracking-[0.2em] text-accent">Career</p>
-          <h2 className="mt-3 font-display text-5xl uppercase leading-none md:text-7xl">Background</h2>
-        </header>
+    <section id="resume" aria-label="Background" className="border-y border-line px-5 py-24 md:px-10 lg:py-32">
+      <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-xs uppercase tracking-[0.16em]">
+        <p className="flex items-center gap-3">
+          <span className="relative flex size-2" aria-hidden>
+            <span className="absolute inset-0 rounded-full bg-company motion-safe:animate-ping motion-safe:[animation-duration:2s]" />
+            <span className="relative size-2 rounded-full bg-company" />
+          </span>
+          Currently working at
+        </p>
+        <p className="text-muted">
+          {location} <LocalTime timeZone={timeZone} />
+        </p>
+      </div>
 
-        <div className="mt-16 space-y-20">
-          <section aria-labelledby="experience-heading" className="grid gap-6 md:grid-cols-[1fr_2fr] md:gap-10">
-            <h3 id="experience-heading" className="font-display text-3xl uppercase text-muted md:text-4xl">
-              Experience
-            </h3>
-            <article className="border-t border-line pt-5">
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <h4 className="text-lg font-semibold">{resume.experience.role}</h4>
-                  <p className="mt-1 text-muted">{resume.experience.company} · {resume.experience.location}</p>
-                </div>
-                <p className="text-sm text-accent">{resume.experience.dates}</p>
-              </div>
-              <ul className="mt-6 space-y-4 text-sm leading-relaxed text-muted md:text-base">
-                {resume.experience.highlights.map((highlight) => (
-                  <li key={highlight} className="border-l border-line pl-4">{highlight}</li>
-                ))}
-              </ul>
-            </article>
-          </section>
+      <div className="@container mt-8">
+        {/* Sized so the name spans the full width on one line. Adjust it if the company changes. */}
+        <h2 className="fill-on-scroll w-fit whitespace-nowrap font-company text-[11.7cqw] font-extrabold leading-none text-company">
+          {company}
+        </h2>
+        <p className="mt-4 text-lg md:mt-6 md:text-2xl">{role}</p>
+      </div>
 
-          <section aria-labelledby="skills-heading" className="grid gap-6 md:grid-cols-[1fr_2fr] md:gap-10">
-            <h3 id="skills-heading" className="font-display text-3xl uppercase text-muted md:text-4xl">
-              Skills
-            </h3>
-            <dl>
-              {skillGroups.map((group) => (
-                <div key={group.category} className="grid gap-2 border-t border-line py-4 sm:grid-cols-[10rem_1fr] sm:gap-6">
-                  <dt className="text-xs uppercase tracking-[0.16em] text-accent">{group.category}</dt>
-                  <dd className="text-sm leading-relaxed text-muted">{group.items.join(" · ")}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        </div>
+      <div className="mt-20 border-t border-line pt-6 lg:mt-28">
+        <h3 className="text-xs uppercase tracking-[0.16em] text-muted">Skills</h3>
+        <Skills />
       </div>
     </section>
   );

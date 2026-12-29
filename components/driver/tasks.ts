@@ -1,4 +1,4 @@
-import { resume } from "@/lib/content";
+import { resume, talk } from "@/lib/content";
 import { isUsable, type Driver } from "./driver";
 import { find } from "./locate";
 
@@ -25,9 +25,9 @@ async function tour(driver: Driver) {
   const bug = find("Ship a sneaky bug");
   if (bug) await show(driver, bug, "This one is about safe deployments. The sneaky bug gets past the health checks.");
 
-  const experience = find("Experience", { showing: true });
   const { role, company, dates } = resume.experience;
-  if (experience) await show(driver, experience, `His job: ${role} at ${company}, ${dates}.`);
+  const job = find(company, { showing: true });
+  if (job) await show(driver, job, `His job: ${role} at ${company}, ${dates}.`);
 
   const github = find("GitHub");
   if (github) {
@@ -96,12 +96,11 @@ export function understand(request: string): (driver: Driver) => Promise<void> {
   if (/\btour\b|\bshow me around\b/.test(text)) return tour;
   if (/\bpasswords?\b/.test(text)) return (driver) => driver.say("I never type passwords. You'd have to do that yourself.");
 
-  // Before the rest, or the newsletter's email box would match too.
-  const email = /\b(e?mail|contact|reach|hire)\b/.test(text) && !/\b(address|box|field)\b/.test(text);
+  const contact = /\b(e?mail|contact|reach|hire|talk|message)\b/.test(text);
   const shown = text.match(/^(?:where(?:s| is| are| can| do| did)?|show(?: me)?|find|point(?: at| to)?|go to|take me to|scroll to) (.+)/);
-  if (shown) return (driver) => pointAt(driver, email ? "Email me" : shown[1]);
+  if (shown) return (driver) => pointAt(driver, contact ? talk.title : shown[1]);
   if (/^(break|crash|kill|take down)\b/.test(text)) return breakServers;
-  if (email) return (driver) => clickOn(driver, "Email me");
+  if (contact) return (driver) => clickOn(driver, talk.title);
 
   const clicked = text.match(/^(?:click(?: on)?|press|tap|open|visit|push) (.+)/);
   if (clicked) return (driver) => clickOn(driver, clicked[1]);

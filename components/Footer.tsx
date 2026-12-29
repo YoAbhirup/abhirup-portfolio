@@ -1,58 +1,55 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { site, tools } from "@/lib/content";
+import { site, talk } from "@/lib/content";
 import { SpinView, type SpinInput } from "./three";
 import { useScrollTo } from "./SmoothScroll";
 
 const pill =
   "rounded-full border border-line px-5 py-2.5 text-xs font-medium uppercase tracking-[0.14em] transition-colors hover:border-accent hover:text-accent";
 
-function Marquee() {
-  const row = [...tools, ...tools];
-  return (
-    <div className="overflow-hidden border-y border-line py-5" aria-label={`Tools: ${tools.join(", ")}`}>
-      <div className="flex w-max animate-marquee gap-12" aria-hidden>
-        {row.map((t, i) => (
-          <span key={i} className="flex items-center gap-12 font-display text-3xl uppercase text-muted md:text-5xl">
-            {t}
-            <span className="text-accent">✦</span>
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function SignupForm() {
-  const [status, setStatus] = useState<"idle" | "done">("idle");
+/** Opens the visitor's email app with their message filled in, so there's no server involved. */
+function TalkForm() {
+  const [message, setMessage] = useState("");
+  const [opened, setOpened] = useState(false);
   return (
     <form
-      className="flex max-w-md overflow-hidden rounded-full border border-line focus-within:border-accent"
+      action={`mailto:${site.email}`}
+      className="mt-10 max-w-md"
       onSubmit={(e) => {
         e.preventDefault();
-        // TODO: wire to a newsletter provider / API route.
-        setStatus("done");
+        // Emails need \r\n for line breaks.
+        const body = encodeURIComponent(message.trim().replace(/\r?\n/g, "\r\n"));
+        window.location.assign(`mailto:${site.email}?subject=${encodeURIComponent(talk.subject)}&body=${body}`);
+        setOpened(true);
       }}
     >
-      <label htmlFor="email" className="sr-only">
-        Email address
+      <label htmlFor="message" className="font-display text-4xl uppercase leading-none">
+        {talk.title}
       </label>
-      <input
-        id="email"
-        type="email"
-        required
-        placeholder={status === "done" ? "Thanks — you're on the list!" : "your@email.com"}
-        disabled={status === "done"}
-        className="min-w-0 flex-1 bg-transparent px-5 py-3 text-sm outline-none placeholder:text-muted"
-      />
-      <button
-        type="submit"
-        disabled={status === "done"}
-        className="bg-accent px-6 text-sm font-semibold uppercase tracking-[0.12em] text-background disabled:opacity-60"
-      >
-        Sign up
-      </button>
+      <p className="mt-3 text-muted">{talk.invitation}</p>
+      <div className="mt-5 rounded-3xl border border-line p-2 focus-within:border-accent">
+        <textarea
+          id="message"
+          required
+          rows={3}
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          placeholder={talk.placeholder}
+          className="block min-h-24 w-full resize-none bg-transparent px-3 py-2 text-base outline-none field-sizing-content placeholder:text-muted sm:text-sm"
+        />
+        <div className="flex items-center justify-between gap-3 pl-3">
+          <p role="status" className="min-w-0 text-xs text-muted [overflow-wrap:anywhere]">
+            {opened ? `Nothing opened? Write to ${site.email}` : "Opens in your email app."}
+          </p>
+          <button
+            type="submit"
+            className="shrink-0 rounded-full bg-accent px-6 py-3 text-sm font-semibold uppercase tracking-[0.12em] text-background transition-colors hover:bg-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            Send
+          </button>
+        </div>
+      </div>
     </form>
   );
 }
@@ -98,9 +95,7 @@ function DragSpin() {
 export function Footer() {
   const scrollTo = useScrollTo();
   return (
-    <footer id="lab" className="pt-16">
-      <Marquee />
-
+    <footer id="contact">
       <div className="grid items-center gap-12 px-5 py-20 md:px-10 lg:grid-cols-[1.4fr_1fr]">
         <div>
           <h2 className="font-display text-[19vw] uppercase leading-[0.82] lg:text-[11vw]">
@@ -108,19 +103,13 @@ export function Footer() {
             <br />
             shipping<span className="text-accent">.</span>
           </h2>
-          <p className="mt-6 max-w-md text-muted">Occasional notes on builds, experiments and what I&apos;m shipping next.</p>
-          <div className="mt-6">
-            <SignupForm />
-          </div>
+          <TalkForm />
           <div className="mt-6 flex flex-wrap gap-2">
             <a className={pill} href={site.socials.github} target="_blank" rel="noreferrer">
               GitHub
             </a>
             <a className={pill} href={site.socials.linkedin} target="_blank" rel="noreferrer">
               LinkedIn
-            </a>
-            <a className={pill} href={`mailto:${site.email}`}>
-              Email me
             </a>
           </div>
         </div>

@@ -1,7 +1,7 @@
 // Single source of truth for all copy on the site — edit this file to personalise.
 
 export const site = {
-  name: "Abhirup Das",
+  name: "Abhirup",
   role: "software engineer",
   since: "August 2026",
   email: "abhirupdas9804@gmail.com",
@@ -15,18 +15,28 @@ export const site = {
 // Spelled out in particles, in order, as you scroll the hero: the sphere morphs through each line, then into a rocket.
 // Short lines read best; longer ones wrap.
 export const heroLines = [
-  "hi, i’m Abhirup.",
-  `a ${site.role.toLowerCase()}.`,
-  "web, desktop, machine learning.",
-  "building useful tools.",
+  `hi, i’m abhirup. i'm a ${site.role.toLowerCase()}.`,
+  "i'm passionate about learning things and building stuff",
+  "professionally i'm a full-stack engineer but i kind of like exploring everything.",
+  "hit me up  if you're looking to collab or just wanna nerd out :)",
 ];
 
+// In the order the sections appear on the page; the top bar relies on it to highlight the current one.
 export const navLinks = [
+  { label: "About", href: "#about" },
   { label: "Work", href: "#work" },
   { label: "Background", href: "#resume" },
-  { label: "Lab", href: "#lab" },
-  { label: "About", href: "#about" },
 ] as const;
+
+// The highlighted button at the end of the top bar. Its section comes last on the page.
+export const contactLink = { label: "Contact", href: "#contact" } as const;
+
+export const talk = {
+  title: "Want to talk?",
+  invitation: "Got something to build together, or just want to nerd out? Write me a few lines.",
+  placeholder: "What’s on your mind?",
+  subject: "Hi from your website",
+};
 
 type Card = { caption: string; marker: string; tone: string; image?: string; video?: string };
 
@@ -80,21 +90,37 @@ export const resume = {
     role: "Software Engineer",
     dates: "August 2026 – Present",
     location: "Bengaluru, India",
-    highlights: [
-      "Built features for BuswayFAST 2.0, a plugin-based web app for designing electrical busway systems in 3D, using React 19, TypeScript, Redux Toolkit and Three.js.",
-      "Worked on LayoutFAST and its configurator library LayoutFAST Core, helping move it from Vite to Next.js 16 with Auth0 sign-in.",
-      "Set up CI/CD with GitHub Actions deploying to Azure App Service, and added Vitest and Playwright tests, Dependabot and SonarQube checks.",
-    ],
+    timeZone: "Asia/Kolkata",
   },
 };
 
-export const skillGroups = [
-  { category: "Languages", items: ["TypeScript", "JavaScript", "Python", "C++17", "Go", "SQL", "Bash"] },
-  { category: "Frontend", items: ["React", "Next.js", "Redux Toolkit", "Material UI", "Tailwind CSS", "Three.js"] },
-  { category: "Backend & Cloud", items: ["Azure Functions", "Cosmos DB", "PostgreSQL (Drizzle ORM)", "Redis", "Auth0"] },
-  { category: "DevOps", items: ["Docker", "GitHub Actions", "Azure Pipelines", "Git", "SonarQube"] },
-  { category: "Build & Testing", items: ["Vite", "Webpack", "Vitest", "Jest", "ESLint"] },
-  { category: "ML & Data", items: ["NumPy", "pandas", "scikit-learn", "OpenCV", "Jupyter", "Ollama"] },
-];
+/** Somewhere a skill was used. Links starting with # scroll to that part of the page; the rest open a new tab. */
+export type Place = { label: string; href?: string };
 
-export const tools = skillGroups.flatMap((group) => group.items);
+const schneider: Place = { label: resume.experience.company };
+const website: Place = { label: "This website" };
+const outlap: Place = { label: work.outlap.title, href: "#outlap-title" };
+const rollingDeploy: Place = { label: work.rollout.title, href: "#rollout-title" };
+const supercursor: Place = { label: work.supercursor.title, href: "#driver-title" };
+const vid2ascii: Place = { label: "vid-2-ascii", href: `${site.socials.github}/vid-2-ascii` };
+const mlLibrary: Place = { label: "My machine learning library", href: `${site.socials.github}/Machine_Learning_Library_CPP` };
+const sideProject: Place = { label: "A side project" };
+
+// Only list a skill with somewhere it was used. The first one is selected to begin with.
+export const skills: { name: string; usedIn: Place[] }[] = [
+  { name: "TypeScript", usedIn: [schneider, outlap, website] },
+  { name: "React", usedIn: [schneider, website] },
+  { name: "Next.js", usedIn: [schneider, website] },
+  { name: "Three.js", usedIn: [schneider, website] },
+  { name: "Node.js", usedIn: [rollingDeploy] },
+  { name: "Python", usedIn: [supercursor] },
+  { name: "Go", usedIn: [vid2ascii] },
+  { name: "C++", usedIn: [mlLibrary] },
+  { name: "Docker", usedIn: [schneider] },
+  { name: "PostgreSQL", usedIn: [schneider] },
+  { name: "Redis", usedIn: [sideProject] },
+  { name: "Azure Functions", usedIn: [schneider] },
+  { name: "GitHub Actions", usedIn: [schneider, website] },
+  { name: "Playwright", usedIn: [schneider, supercursor] },
+  { name: "scikit-learn", usedIn: [mlLibrary] },
+];

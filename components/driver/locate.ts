@@ -8,7 +8,8 @@ const GENERIC = new Set(
 // Extra for this page: filler in typed requests, and everyday words for what things are called here.
 const FILLER = new Set("abhirup abhirups s his him he you i me do does did is are can go went page site please some".split(" "));
 const ALIASES: Record<string, string> = {
-  resume: "background", cv: "background", career: "experience", job: "experience", jobs: "experience",
+  resume: "schneider", cv: "schneider", background: "schneider", experience: "schneider",
+  career: "schneider", job: "schneider", jobs: "schneider",
   projects: "work", car: "race", cars: "race", game: "race", servers: "break",
 };
 

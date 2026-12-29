@@ -39,9 +39,10 @@ export const isUsable = (element: Element) =>
   !element.matches(":disabled") && element.getAttribute("aria-disabled") !== "true";
 
 function leavesPage(element: Element): "email" | "tab" | null {
-  if (!(element instanceof HTMLAnchorElement)) return null;
-  if (element.protocol === "mailto:") return "email";
-  return element.origin !== window.location.origin ? "tab" : null;
+  if (element instanceof HTMLButtonElement) {
+    return element.type === "submit" && element.form?.action.startsWith("mailto:") ? "email" : null;
+  }
+  return element instanceof HTMLAnchorElement && element.origin !== window.location.origin ? "tab" : null;
 }
 
 function isPinnedToScreen(element: Element) {

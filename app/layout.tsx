@@ -1,22 +1,32 @@
 import type { Metadata } from "next";
-import { Anton, Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { site } from "@/lib/content";
 import "./globals.css";
 
-const geistSans = Geist({
+// Kept in the project, as downloading them from Google fails on some networks.
+const geistSans = localFont({
+  src: "./fonts/Geist-latin.woff2",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  weight: "100 900",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "./fonts/GeistMono-latin.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: "100 900",
 });
 
-const anton = Anton({
+const anton = localFont({
+  src: "./fonts/Anton-latin.woff2",
   variable: "--font-anton",
   weight: "400",
-  subsets: ["latin"],
+});
+
+// Only for the company name: a free font close to the rounded one Schneider Electric uses.
+const nunito = localFont({
+  src: "./fonts/Nunito-latin.woff2",
+  variable: "--font-nunito",
+  weight: "800",
 });
 
 export const metadata: Metadata = {
@@ -26,7 +36,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${anton.variable} antialiased`}>
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${anton.variable} ${nunito.variable} antialiased`}>
       <body className="font-sans">{children}</body>
     </html>
   );

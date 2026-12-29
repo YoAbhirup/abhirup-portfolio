@@ -155,42 +155,44 @@ export function Message() {
   }, []);
 
   return (
-    // Opaque and stacked above the shared WebGL canvas (z-20) so it covers the hero's particles as it slides over them.
-    <section
-      id="about"
-      ref={section}
-      className="relative z-30 flex h-svh flex-col justify-center overflow-hidden rounded-t-[2rem] border-t border-line bg-background pt-20 pb-6 shadow-[0_-30px_80px_rgb(0_0_0/0.6)]"
-    >
-      <div className="px-5 md:px-10">
-        <p className="mb-4 text-xs uppercase tracking-[0.2em] text-accent">{message.eyebrow}</p>
-        <h2 className="max-w-6xl text-[clamp(1.5rem,min(4.6vw,5.5svh),4rem)] font-semibold leading-[1.05] tracking-tight">
-          <Statement text={message.statement} />
-        </h2>
-      </div>
-
-      <div
-        ref={track}
-        className="mt-[5svh] flex w-max items-start gap-6 px-5 motion-reduce:w-full motion-reduce:overflow-x-auto md:gap-[max(2.5rem,5vw)] md:px-10"
+    // The anchor stays in the flow: the pin moves the section down the page, which would throw off scrolling to #about.
+    <div id="about">
+      {/* Opaque and stacked above the shared WebGL canvas (z-20) so it covers the hero's particles as it slides over them. */}
+      <section
+        ref={section}
+        className="relative z-30 flex h-svh flex-col justify-center overflow-hidden rounded-t-[2rem] border-t border-line bg-background pt-20 pb-6 shadow-[0_-30px_80px_rgb(0_0_0/0.6)]"
       >
-        {message.cards.map((c, i) => (
-          <figure key={c.caption} className={`w-[min(80vw,56svh)] shrink-0 ${offsets[i % offsets.length]}`}>
-            <div
-              className={`relative isolate aspect-[3/2] overflow-hidden rounded-2xl border border-line bg-gradient-to-br ${c.tone}`}
-            >
-              <CardMedia image={c.image} video={c.video} />
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.18),transparent_60%)]" />
-              <span className="absolute bottom-4 left-4 font-display text-6xl text-white/15">{c.marker}</span>
-            </div>
-            <figcaption className="mt-3 flex justify-between text-xs uppercase tracking-[0.16em] text-muted">
-              <span>{c.caption}</span>
-              <span>{c.marker}</span>
-            </figcaption>
-          </figure>
-        ))}
-        <p className="flex w-[min(80vw,28rem)] shrink-0 items-center self-center border-l-2 border-accent py-4 pl-6 font-display text-4xl uppercase leading-[0.95] md:text-6xl">
-          {message.closing}
-        </p>
-      </div>
-    </section>
+        <div className="px-5 md:px-10">
+          <p className="mb-4 text-xs uppercase tracking-[0.2em] text-accent">{message.eyebrow}</p>
+          <h2 className="max-w-6xl text-[clamp(1.5rem,min(4.6vw,5.5svh),4rem)] font-semibold leading-[1.05] tracking-tight">
+            <Statement text={message.statement} />
+          </h2>
+        </div>
+
+        <div
+          ref={track}
+          className="mt-[5svh] flex w-max items-start gap-6 px-5 motion-reduce:w-full motion-reduce:overflow-x-auto md:gap-[max(2.5rem,5vw)] md:px-10"
+        >
+          {message.cards.map((c, i) => (
+            <figure key={c.caption} className={`w-[min(80vw,56svh)] shrink-0 ${offsets[i % offsets.length]}`}>
+              <div
+                className={`relative isolate aspect-[3/2] overflow-hidden rounded-2xl border border-line bg-gradient-to-br ${c.tone}`}
+              >
+                <CardMedia image={c.image} video={c.video} />
+                <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.18),transparent_60%)]" />
+                <span className="absolute bottom-4 left-4 font-display text-6xl text-white/15">{c.marker}</span>
+              </div>
+              <figcaption className="mt-3 flex justify-between text-xs uppercase tracking-[0.16em] text-muted">
+                <span>{c.caption}</span>
+                <span>{c.marker}</span>
+              </figcaption>
+            </figure>
+          ))}
+          <p className="flex w-[min(80vw,28rem)] shrink-0 items-center self-center border-l-2 border-accent py-4 pl-6 font-display text-4xl uppercase leading-[0.95] md:text-6xl">
+            {message.closing}
+          </p>
+        </div>
+      </section>
+    </div>
   );
 }
